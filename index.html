@@ -655,6 +655,109 @@
         color: var(--ink-dim);
       }
 
+      /* ===== Contact ===== */
+      .contact {
+        text-align: center;
+        position: relative;
+      }
+
+      .contact__intro {
+        max-width: 38ch;
+        margin: 0 auto 2.5rem;
+        color: var(--ink-dim);
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      .contact__form {
+        max-width: 520px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: left;
+      }
+
+      .contact__field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+      .contact__field label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .contact__field input,
+      .contact__field textarea {
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        padding: 0.85rem 1.15rem;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 12px;
+        color: var(--ink);
+        transition: border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .contact__field input:focus,
+      .contact__field textarea:focus {
+        outline: none;
+        border-color: var(--pink);
+        box-shadow: 0 0 0 4px var(--pink-glow);
+      }
+
+      .contact__field textarea { resize: vertical; min-height: 7rem; }
+
+      .contact__submit {
+        margin-top: 0.5rem;
+        padding: 0.95rem 2rem;
+        background: var(--pink);
+        color: white;
+        border: none;
+        border-radius: 9999px;
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 200ms ease, box-shadow 300ms ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        align-self: center;
+      }
+
+      .contact__submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px var(--pink-glow);
+      }
+
+      .contact__submit:disabled {
+        opacity: 0.6;
+        cursor: wait;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .contact__fallback {
+        margin-top: 2rem;
+        font-size: 0.95rem;
+        color: var(--ink-dim);
+      }
+
+      .contact__fallback a {
+        color: var(--pink);
+        font-weight: 500;
+      }
+
+      .contact__status {
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+        min-height: 1.5rem;
+      }
+
+      .contact__status[data-state="success"] { color: #16a34a; }
+      .contact__status[data-state="error"] { color: #dc2626; }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .section {
@@ -833,7 +936,35 @@
             </div>
           </div>
         </section>
-        <!-- sections built in Tasks 11–12 -->
+        <section class="section contact" id="contact">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Let's make it happen.</h2>
+          <p class="contact__intro">
+            [Optional: one or two sentences inviting the visitor to reach out — what kinds of projects you're best at, your typical turnaround, anything that makes the first email easier to write.]
+          </p>
+          <form class="contact__form" action="[FORMSPREE_ENDPOINT]" method="POST" id="contact-form">
+            <div class="contact__field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required autocomplete="name" />
+            </div>
+            <div class="contact__field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+            </div>
+            <div class="contact__field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required rows="4"></textarea>
+            </div>
+            <button type="submit" class="contact__submit">
+              Send message <span aria-hidden="true">→</span>
+            </button>
+            <p class="contact__status" id="contact-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="contact__fallback">
+            Or email me directly: <a href="mailto:toriewhite9@gmail.com">toriewhite9@gmail.com</a>
+          </p>
+        </section>
+        <!-- footer goes in Task 12 -->
       </main>
       <!-- footer goes here in Task 12 -->
     </div>
