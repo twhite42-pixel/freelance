@@ -605,6 +605,56 @@
         flex-shrink: 0;
       }
 
+      /* ===== Testimonials ===== */
+      .testimonials__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .testimonial {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 2.5rem 2rem;
+        position: relative;
+      }
+
+      .testimonial__mark {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 300;
+        font-size: 4rem;
+        color: var(--pink-soft);
+        line-height: 0.5;
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        font-variation-settings: "opsz" 144;
+      }
+
+      .testimonial__quote {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 300;
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: var(--ink);
+        margin: 0.5rem 0 1.5rem;
+        font-variation-settings: "opsz" 96;
+      }
+
+      .testimonial__name {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .testimonial__role {
+        font-size: 0.85rem;
+        color: var(--ink-dim);
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .section {
@@ -761,7 +811,29 @@
             </div>
           </div>
         </section>
-        <!-- sections built in Tasks 10–12 -->
+        <section class="section testimonials" id="testimonials">
+          <p class="section-label">Testimonials</p>
+          <h2 class="section-title">What clients say</h2>
+          <div class="testimonials__grid">
+            <div class="testimonial">
+              <span class="testimonial__mark" aria-hidden="true">"</span>
+              <p class="testimonial__quote">
+                [Testimonial quote goes here. Two or three sentences about working with me — what they hired me for, how it went, what the outcome was.]
+              </p>
+              <p class="testimonial__name">[Client name]</p>
+              <p class="testimonial__role">[Their title / company]</p>
+            </div>
+            <div class="testimonial">
+              <span class="testimonial__mark" aria-hidden="true">"</span>
+              <p class="testimonial__quote">
+                [Second testimonial quote here. Same kind of structure — what we worked on, why it worked, recommendation.]
+              </p>
+              <p class="testimonial__name">[Client name]</p>
+              <p class="testimonial__role">[Their title / company]</p>
+            </div>
+          </div>
+        </section>
+        <!-- sections built in Tasks 11–12 -->
       </main>
       <!-- footer goes here in Task 12 -->
     </div>
