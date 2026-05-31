@@ -142,6 +142,91 @@
         color: var(--cream);
       }
 
+      /* ===== Nav ===== */
+      .nav {
+        position: fixed;
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 0.65rem 1rem 0.65rem 1.5rem;
+        background: rgba(248, 245, 238, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--line);
+        border-radius: 9999px;
+        transition: background 200ms ease, box-shadow 200ms ease;
+      }
+
+      .nav.is-scrolled {
+        background: rgba(248, 245, 238, 0.95);
+        box-shadow: 0 8px 24px rgba(10, 10, 10, 0.05);
+      }
+
+      .nav__mark {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .nav__links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav__links a {
+        font-size: 0.9rem;
+        color: var(--ink-dim);
+        transition: color 150ms ease;
+      }
+
+      .nav__links a:hover { color: var(--ink); }
+
+      .nav__cta {
+        padding: 0.55rem 1.15rem;
+        border-radius: 9999px;
+        background: var(--pink);
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: transform 200ms ease, box-shadow 300ms ease;
+      }
+
+      .nav__cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px var(--pink-glow);
+      }
+
+      .nav__toggle {
+        display: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--ink);
+        padding: 0.25rem;
+      }
+
+      @media (max-width: 700px) {
+        .nav__links { display: none; }
+        .nav__links.is-open {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: calc(100% + 0.5rem);
+          left: 0;
+          right: 0;
+          background: var(--cream);
+          padding: 1rem;
+          border-radius: 16px;
+          border: 1px solid var(--line);
+        }
+        .nav__toggle { display: inline-flex; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .section {
@@ -154,7 +239,21 @@
   </head>
   <body>
     <div class="page">
-      <!-- nav goes here in Task 3 -->
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__mark" href="#top">Torie White</a>
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 6h14M3 10h14M3 14h14" />
+          </svg>
+        </button>
+        <div class="nav__links">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="nav__cta" href="#contact">Get in touch</a>
+      </nav>
       <main>
         <!-- sections built in Tasks 4–12 -->
       </main>
