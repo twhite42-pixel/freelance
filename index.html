@@ -394,6 +394,36 @@
         letter-spacing: 0.02em;
       }
 
+      /* ===== Mission ===== */
+      .mission {
+        text-align: center;
+        padding-top: clamp(6rem, 12vw, 10rem);
+        padding-bottom: clamp(6rem, 12vw, 10rem);
+      }
+
+      .mission__label {
+        font-size: 0.9rem;
+        color: var(--ink-dim);
+        margin-bottom: 1rem;
+      }
+
+      .mission__body {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 300;
+        font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        font-variation-settings: "opsz" 144;
+        max-width: 22ch;
+        margin: 0 auto;
+      }
+
+      .mission__body em {
+        color: var(--pink);
+        font-style: italic;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .section {
@@ -460,7 +490,13 @@
             <span>Figma</span>
           </div>
         </section>
-        <!-- sections built in Tasks 6–12 -->
+        <section class="section mission" id="mission">
+          <p class="mission__label">Hello —</p>
+          <p class="mission__body">
+            My focus is on building <em>modern websites</em> that help small businesses look and feel as good as they actually are.
+          </p>
+        </section>
+        <!-- sections built in Tasks 7–12 -->
       </main>
       <!-- footer goes here in Task 12 -->
     </div>
