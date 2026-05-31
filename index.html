@@ -470,6 +470,77 @@
         line-height: 1.6;
       }
 
+      /* ===== Work ===== */
+      .work__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .work__card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 300ms ease, box-shadow 300ms ease;
+      }
+
+      .work__card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px var(--pink-glow);
+      }
+
+      .work__card:hover .work__arrow { transform: translateX(4px); }
+
+      .work__thumb {
+        aspect-ratio: 16/10;
+        background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 300;
+        font-size: 5rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-variation-settings: "opsz" 144;
+      }
+
+      .work__body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .work__title {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 1.2rem;
+        letter-spacing: -0.01em;
+      }
+
+      .work__desc {
+        font-size: 0.92rem;
+        color: var(--ink-dim);
+        line-height: 1.55;
+        flex-grow: 1;
+      }
+
+      .work__link {
+        color: var(--pink);
+        font-size: 0.9rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+      }
+
+      .work__arrow { transition: transform 300ms ease; display: inline-block; }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .section {
@@ -563,7 +634,37 @@
             </div>
           </div>
         </section>
-        <!-- sections built in Tasks 8–12 -->
+        <section class="section work" id="work">
+          <p class="section-label">Selected Work</p>
+          <h2 class="section-title">Selected Works</h2>
+          <div class="work__grid">
+            <a class="work__card" href="https://expense-tracker-eosin-nu.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <div class="work__thumb" aria-hidden="true">E</div>
+              <div class="work__body">
+                <h3 class="work__title">Expense Tracker</h3>
+                <p class="work__desc">A multi-user SaaS for personal expense tracking. Auth, charts, real database — built end-to-end.</p>
+                <span class="work__link">View live <span class="work__arrow">→</span></span>
+              </div>
+            </a>
+            <a class="work__card" href="https://moaxsom.github.io/MarshallAxsom/" target="_blank" rel="noopener noreferrer">
+              <div class="work__thumb" aria-hidden="true">M</div>
+              <div class="work__body">
+                <h3 class="work__title">Marshall Axsom</h3>
+                <p class="work__desc">Editorial portfolio site for a classical pianist. Clean typography, performance recordings, easy to maintain.</p>
+                <span class="work__link">View live <span class="work__arrow">→</span></span>
+              </div>
+            </a>
+            <a class="work__card" href="https://customglasstumblers.carrd.co/" target="_blank" rel="noopener noreferrer">
+              <div class="work__thumb" aria-hidden="true">C</div>
+              <div class="work__body">
+                <h3 class="work__title">Custom Glass Tumblers</h3>
+                <p class="work__desc">Brand and storefront for a sustainable tumbler line. Designed to sell with social and payment integrations.</p>
+                <span class="work__link">View live <span class="work__arrow">→</span></span>
+              </div>
+            </a>
+          </div>
+        </section>
+        <!-- sections built in Tasks 9–12 -->
       </main>
       <!-- footer goes here in Task 12 -->
     </div>
