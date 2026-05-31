@@ -1,5 +1,167 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="UTF-8"><title>Torie White — Freelance</title></head>
-  <body><!-- built in subsequent tasks --></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Modern websites for small businesses — fast, clean, done right. Freelance web design by Torie White." />
+    <title>Torie White — Freelance Web Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f8f5ee;
+        --ink: #0a0a0a;
+        --ink-dim: #6b6961;
+        --surface: #ffffff;
+        --line: rgba(10, 10, 10, 0.08);
+        --pink: #ec4899;
+        --pink-soft: #fbcfe8;
+        --pink-glow: rgba(236, 72, 153, 0.18);
+
+        --font-display: "Fraunces", "Times New Roman", serif;
+        --font-sans: "Geist", system-ui, sans-serif;
+
+        --max: 1280px;
+        --pad: clamp(1.25rem, 4vw, 3rem);
+
+        color-scheme: light;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      a { color: inherit; text-decoration: none; }
+
+      img { display: block; max-width: 100%; }
+
+      h1, h2, h3, p { margin: 0; }
+
+      ::selection { background: var(--pink); color: white; }
+
+      :focus-visible {
+        outline: 2px solid var(--pink);
+        outline-offset: 3px;
+      }
+
+      .page { position: relative; min-height: 100vh; }
+
+      .section {
+        padding: clamp(5rem, 10vw, 9rem) var(--pad);
+        max-width: var(--max);
+        margin: 0 auto;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-label {
+        font-family: var(--font-sans);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink-dim);
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .section-label::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--pink);
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 300;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        line-height: 1;
+        letter-spacing: -0.025em;
+        font-variation-settings: "opsz" 144;
+        margin-bottom: 3rem;
+      }
+
+      .pill-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1.5rem;
+        border-radius: 9999px;
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: transform 200ms ease, box-shadow 300ms ease, background 200ms ease;
+        border: 1px solid transparent;
+      }
+
+      .pill-button--filled {
+        background: var(--pink);
+        color: white;
+      }
+
+      .pill-button--filled:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px var(--pink-glow);
+      }
+
+      .pill-button--outline {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .pill-button--outline:hover {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .section {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- nav goes here in Task 3 -->
+      <main>
+        <!-- sections built in Tasks 4–12 -->
+      </main>
+      <!-- footer goes here in Task 12 -->
+    </div>
+    <script>
+      // motion + form behavior added in Task 13
+    </script>
+  </body>
 </html>
