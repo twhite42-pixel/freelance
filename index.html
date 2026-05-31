@@ -605,10 +605,10 @@
         flex-shrink: 0;
       }
 
-      /* ===== Testimonials ===== */
+      /* ===== Why-me cards ===== */
       .testimonials__grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 1.5rem;
       }
 
@@ -616,43 +616,45 @@
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 16px;
-        padding: 2.5rem 2rem;
-        position: relative;
+        padding: 2.25rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        transition: transform 300ms ease, box-shadow 300ms ease;
+      }
+
+      .testimonial:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px var(--pink-glow);
       }
 
       .testimonial__mark {
         font-family: var(--font-display);
         font-style: italic;
         font-weight: 300;
-        font-size: 4rem;
-        color: var(--pink-soft);
-        line-height: 0.5;
-        position: absolute;
-        top: 1.5rem;
-        left: 1.5rem;
+        font-size: 2.5rem;
+        line-height: 1;
+        color: var(--pink);
         font-variation-settings: "opsz" 144;
       }
 
-      .testimonial__quote {
-        font-family: var(--font-display);
-        font-style: italic;
-        font-weight: 300;
-        font-size: 1.15rem;
-        line-height: 1.5;
-        color: var(--ink);
-        margin: 0.5rem 0 1.5rem;
-        font-variation-settings: "opsz" 96;
-      }
-
-      .testimonial__name {
+      .testimonial__heading {
         font-family: var(--font-sans);
         font-weight: 600;
-        font-size: 0.95rem;
+        font-size: 1.25rem;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        margin: 0;
       }
 
-      .testimonial__role {
-        font-size: 0.85rem;
+      .testimonial__quote {
+        font-family: var(--font-sans);
+        font-style: normal;
+        font-weight: 400;
+        font-size: 0.95rem;
+        line-height: 1.55;
         color: var(--ink-dim);
+        margin: 0;
       }
 
       /* ===== Contact ===== */
@@ -980,24 +982,29 @@
           </div>
         </section>
         <section class="section testimonials" id="testimonials">
-          <p class="section-label">Testimonials</p>
-          <h2 class="section-title">What clients say</h2>
-          <div class="testimonials__grid">
+          <p class="section-label">Why me</p>
+          <h2 class="section-title">Why work with me</h2>
+          <div class="testimonials__grid testimonials__grid--three">
             <div class="testimonial">
-              <span class="testimonial__mark" aria-hidden="true">"</span>
+              <span class="testimonial__mark" aria-hidden="true">01</span>
+              <h3 class="testimonial__heading">Direct line.</h3>
               <p class="testimonial__quote">
-                [Testimonial quote goes here. Two or three sentences about working with me — what they hired me for, how it went, what the outcome was.]
+                You text or email me — not a project manager, not an account exec. Same-day replies on weekdays. Decisions happen fast because there's nobody to loop in but us.
               </p>
-              <p class="testimonial__name">[Client name]</p>
-              <p class="testimonial__role">[Their title / company]</p>
             </div>
             <div class="testimonial">
-              <span class="testimonial__mark" aria-hidden="true">"</span>
+              <span class="testimonial__mark" aria-hidden="true">02</span>
+              <h3 class="testimonial__heading">Honest pricing.</h3>
               <p class="testimonial__quote">
-                [Second testimonial quote here. Same kind of structure — what we worked on, why it worked, recommendation.]
+                Flat fees, no surprise invoices. You know exactly what you're paying before any work starts. No hidden retainers, no scope-creep upcharges, no agency markup.
               </p>
-              <p class="testimonial__name">[Client name]</p>
-              <p class="testimonial__role">[Their title / company]</p>
+            </div>
+            <div class="testimonial">
+              <span class="testimonial__mark" aria-hidden="true">03</span>
+              <h3 class="testimonial__heading">Live in days.</h3>
+              <p class="testimonial__quote">
+                Landing pages ship in under a week. Full sites in two. No three-month timelines, no endless review cycles — just clean work delivered fast and built so you can update it yourself.
+              </p>
             </div>
           </div>
         </section>
