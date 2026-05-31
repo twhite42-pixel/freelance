@@ -358,6 +358,42 @@
         .hero__portrait img { max-width: 260px; }
       }
 
+      /* ===== Trust strip ===== */
+      .trust {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 1.5rem var(--pad);
+        max-width: var(--max);
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 2.5rem;
+        font-size: 0.85rem;
+        color: var(--ink-dim);
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .trust__label {
+        font-weight: 500;
+        color: var(--ink);
+        margin-right: 0.5rem;
+      }
+
+      .trust__items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .trust__items span {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .section {
@@ -413,7 +449,18 @@
             </div>
           </div>
         </section>
-        <!-- sections built in Tasks 5–12 -->
+        <section class="trust" aria-label="Tools I work with">
+          <span class="trust__label">Currently building with</span>
+          <div class="trust__items">
+            <span>Next.js</span>
+            <span>React</span>
+            <span>Tailwind</span>
+            <span>TypeScript</span>
+            <span>Vercel</span>
+            <span>Figma</span>
+          </div>
+        </section>
+        <!-- sections built in Tasks 6–12 -->
       </main>
       <!-- footer goes here in Task 12 -->
     </div>
